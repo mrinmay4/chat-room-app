@@ -1,0 +1,19 @@
+<h1>Photo Sharing & Commenting App</h1>
+
+<form onsubmit="joinRoom(event)">
+    <input type="text" name="username" placeholder="Enter your username">
+    <input type="text" name="room" placeholder="Enter room id:">
+    <button type="submit">Join Room</button>
+</form>
+<form onsubmit="uploadImage(event)">
+    <input type="file" name="photo" accept="image/*" required>
+    <button type="submit">Upload</button>
+</form>
+
+<form onsubmit="sendMessage(event)">
+    <input type="text" name="message" placeholder="Enter your message">
+    <button type="submit">Send</button>
+</form>
+    
+
+<script src="script.js"></script>

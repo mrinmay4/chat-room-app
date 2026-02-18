@@ -1,0 +1,5 @@
+<div class="message <%= msg.sender === username ? 'my-message' : 'other-message' %>">
+    <div class="sender"><%= msg.sender %></div>
+    <div class="content"><%= msg.content %></div>
+    <div class="timestamp"><%= new Date(msg.timestamp).toLocaleTimeString() %></div>
+</div>

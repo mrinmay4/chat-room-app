@@ -1,0 +1,23 @@
+<div class="image-card" id="card-<%= msg.id %>">
+    <div class="sender"><%= msg.sender %> shared an image:</div>
+    <img src="<%= msg.content %>" alt="Shared Image">
+    <div class="timestamp"><%= new Date(msg.timestamp).toLocaleTimeString() %></div>
+    
+    <div class="actions">
+        <button onclick="toggleComments('<%= msg.id %>')">Comments (<span id="count-<%= msg.id %>"><%= msg.comments.length %></span>)</button>
+    </div>
+
+    <div class="comments-section hidden" id="comments-<%= msg.id %>">
+        <div class="comments-list" id="list-<%= msg.id %>">
+            <% msg.comments.forEach(comment => { %>
+                <div class="comment">
+                    <strong><%= comment.sender %>:</strong> <%= comment.text %>
+                </div>
+            <% }) %>
+        </div>
+        <div class="comment-input">
+            <input type="text" id="input-<%= msg.id %>" placeholder="Add a comment...">
+            <button onclick="sendComment('<%= msg.id %>')">Post</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ImageShare</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .room-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; position: relative; }
+        .room-card:hover { transform: translateY(-2px); }
+        .room-card h3 { margin-top: 0; }
+        
+        .add-room-card { border: 2px dashed #ccc; display: flex; flex-direction: column; justify-content: center; align-items: center; background: transparent; cursor: default; }
+        .add-room-card form { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+        
+        input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 8px; background: #0084ff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .leave-btn { position: absolute; top: 10px; right: 10px; background: #ff4444; font-size: 0.8rem; padding: 4px 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome, <%= username %></h1>
+            <a href="/">Logout</a>
+        </header>
+
+        <h2>Your Rooms</h2>
+        <div class="room-grid">
+            <% rooms.forEach(room => { %>
+                <div class="room-card" onclick="window.location.href='/room/<%= room %>?username=<%= encodeURIComponent(username) %>'">
+                    <h3><%= room %></h3>
+                    <form action="/leave" method="POST" style="display:inline;" onsubmit="event.stopPropagation();">
+                        <input type="hidden" name="username" value="<%= username %>">
+                        <input type="hidden" name="roomId" value="<%= room %>">
+                        <button type="submit" class="leave-btn">Leave</button>
+                    </form>
+                </div>
+            <% }) %>
+
+            <div class="room-card add-room-card">
+                <h3>Join New Room</h3>
+                <form action="/join" method="POST">
+                    <input type="hidden" name="username" value="<%= username %>">
+                    <input type="text" name="roomId" placeholder="Room ID" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
